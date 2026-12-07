@@ -10,8 +10,9 @@ import { createUploadUrlProvider } from './uploadUrlProvider';
  * `POST { recordingId, metadata }` and replies `{ url }` (plus optional
  * `headers`).
  *
- * Set it in `example/.env` (copy `.env.example`). Without it, the app uses the
- * repo's upload server (`yarn upload-server`) on port 3000 of this machine:
+ * Set it in `example/.env` (copy `.env.example`). Without it, the app uses
+ * port 3000 of this machine, where mux-upload-server
+ * (https://github.com/thivatm/mux-upload-server) listens by default:
  * Android emulators reach the host machine at 10.0.2.2. On a real device use
  * your machine's LAN address or a deployed backend.
  */
@@ -24,7 +25,7 @@ export const UPLOAD_URL_BACKEND =
 
 /**
  * Sent as the `x-api-key` header when set in `example/.env`. Must match the
- * upload server's `API_KEY`. Anything bundled into an app can be extracted,
+ * backend's `API_KEY`. Anything bundled into an app can be extracted,
  * so this is a speed bump, not real security.
  */
 export const uploadUrlProvider = createUploadUrlProvider(UPLOAD_URL_BACKEND, {
