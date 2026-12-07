@@ -40,8 +40,7 @@
         "format": "prettier --write .",
         "format:check": "prettier --check .",
         "test": "jest",
-        "mock-server": "node mock-server/cli.mjs",
-        "upload-server": "node --env-file=upload-server/.env --watch upload-server/server.mjs"
+        "mock-server": "node mock-server/cli.mjs"
     },
     "keywords": [
         "react-native",

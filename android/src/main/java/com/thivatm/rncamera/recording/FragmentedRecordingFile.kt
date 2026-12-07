@@ -28,7 +28,7 @@ class FragmentedRecordingFile(
   private val output = CountingOutputStream(FileOutputStream(file, true))
   private val muxer: Muxer = FragmentedMp4Muxer.Builder(output)
     // Just under the 2 s keyframe interval: the muxer only cuts once the
-    // duration is exceeded, so 2_000 would give 4 s Fragments (ticket 01).
+    // duration is exceeded, so 2_000 would give 4 s Fragments.
     .setFragmentDurationMs(FRAGMENT_DURATION_MS)
     .build()
   private var reported = 0L

@@ -9,4 +9,4 @@ A standard MP4 writer (AVAssetWriter, MediaMuxer) seeks back and rewrites earlie
 
 ## Consequences
 
-Mux's docs do not state that it ingests fragmented MP4, but this was verified on 2026-11-11 (ticket 01 spike): Mux accepts fragmented MP4 from AVAssetWriter `mpeg4AppleHLS` and from Media3 `FragmentedMp4Muxer`, in H.264 and HEVC, uploaded in `/*` Chunks; every asset played back fully. The segment-delegate API needs iOS 14; the library's minimum is iOS 15.1 because React Native 0.88 requires it (decided 2026-11-11).
+Mux's docs do not state that it ingests fragmented MP4, but this was verified on 2026-11-11: Mux accepts fragmented MP4 from AVAssetWriter `mpeg4AppleHLS` and from Media3 `FragmentedMp4Muxer`, in H.264 and HEVC, uploaded in `/*` Chunks; every asset played back fully. The segment-delegate API needs iOS 14; the library's minimum is iOS 15.1 because React Native 0.88 requires it (decided 2026-11-11).

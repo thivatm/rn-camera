@@ -282,7 +282,7 @@ export class RecordingUploadsManager {
         return { remove: () => set.delete(listener) };
     }
 
-    // ---- Capture-facing API (tickets 13/14)
+    // ---- Capture-facing API (used by `src/recording/`)
 
     /**
      * A new Live Recording. Calls the Upload URL Provider (or uses the Upload

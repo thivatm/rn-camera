@@ -12,7 +12,7 @@ data class EncoderSettings(
   /** Spec §4: a Fragment (and so a keyframe) about every 2 s. */
   val keyframeIntervalSeconds = 2
 
-  /** B-frames give non-monotonic DTS in the muxer (ticket 01). */
+  /** B-frames give non-monotonic DTS in the muxer. */
   val maxBFrames = 0
 
   companion object {

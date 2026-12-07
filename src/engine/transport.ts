@@ -49,7 +49,7 @@ export type ConnectivityState = {
     networkType: NetworkType;
 };
 
-/** File, storage and signal primitives (used by later tickets: retry, queue, persistence). */
+/** File, storage, connectivity and key/value primitives (retry, Upload Queue, persistence). */
 export interface Platform {
     getFileSize(path: string): Promise<number>;
     /** Up to `length` bytes from `start`, base64-encoded. For small reads only. */

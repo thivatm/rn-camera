@@ -48,7 +48,7 @@ dependencies {
   implementation "androidx.camera:camera-lifecycle:$cameraxVersion"
   implementation "androidx.camera:camera-view:$cameraxVersion"
 
-  // Fragmented MP4 muxer (ADR 0002; fragmented MP4 spike, ticket 01).
+  // Fragmented MP4 muxer (ADR 0002).
   def media3Version = "1.8.0"
   implementation "androidx.media3:media3-muxer:$media3Version"
   implementation "androidx.media3:media3-common:$media3Version"

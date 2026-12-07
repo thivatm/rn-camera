@@ -462,24 +462,9 @@ Record on the **Camera** tab, then watch the upload state and progress on the **
 - **Testing failures:** while an upload is running, use the mock server's control endpoints to inject faults. You can drop connections, return `503` or `404`/`410`, slow the throughput, or commit only part of a Chunk. They're listed in [mock-server/README.md](mock-server/README.md). This lets you watch retry, backoff and `failed` states in the real app.
 - **Testing relaunch:** kill the app mid-recording and reopen it. The Recording should appear with `interrupted: true`, and its upload as `paused` / `awaitingResume`. Tap **Resume uploads**.
 
-#### 3. Example app with the upload server (Mux)
+#### 3. Example app with Mux
 
-[`upload-server/`](upload-server/) creates real Upload URLs with Mux, so you need a Mux access token. Set it up once:
-
-```sh
-cp upload-server/.env.example upload-server/.env   # Mux token, API_KEY
-cp example/.env.example example/.env               # UPLOAD_URL_BACKEND, UPLOAD_URL_API_KEY
-```
-
-Both `.env` files are gitignored. Then use three terminals:
-
-```sh
-yarn upload-server      # terminal 1: Upload URL backend on :3000
-yarn example start      # terminal 2: Metro (add --reset-cache after editing example/.env)
-yarn example android    # terminal 3, or: yarn example ios
-```
-
-With `UPLOAD_URL_BACKEND` left empty, the iOS simulator uses `localhost:3000` and the Android emulator uses `10.0.2.2:3000` (see [`example/src/config.ts`](example/src/config.ts)). The video appears in Mux once the upload completes.
+To upload to a real video service, run [mux-upload-server](https://github.com/thivatm/mux-upload-server), a small Node backend that creates Mux direct-upload URLs. It lives in its own repo; you need a Mux access token. See [example/README.md](example/README.md#testing-with-mux) for the setup. The video appears in Mux once the upload completes.
 
 #### 4. Against your own upload service
 
@@ -501,7 +486,7 @@ Only real phones can test live capture and hardware encoders, phone-call interru
 
 - **iPhone:** open `example/ios/RnCameraExample.xcworkspace` in Xcode, set your signing team, pick your phone and click Run.
 - **Android:** enable USB debugging, connect the phone, check it appears in `adb devices`, then run `yarn example android`.
-- **Mock or upload server on a phone:** set `UPLOAD_URL_BACKEND` in `example/.env` to your machine's LAN IP (`http://<LAN IP>:3000/uploads`) or a tunnel URL. The phone and your machine must be on the same network, unless you use a tunnel.
+- **Mock server or backend on a phone:** set `UPLOAD_URL_BACKEND` in `example/.env` to your machine's LAN IP (for example `http://<LAN IP>:3000/uploads`) or a tunnel URL. The phone and your machine must be on the same network, unless you use a tunnel.
 
 #### 6. In your own app, before publishing
 
@@ -515,14 +500,13 @@ The app must meet the [requirements](#requirements) (New Architecture, iOS 15.1+
 
 ### Repository layout
 
-| Path             | What                                                                                                                                                  |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/`           | TypeScript: public API, shared upload engine (`src/engine/`, `src/uploads/`), recording coordination (`src/recording/`), codegen specs (`src/specs/`) |
-| `ios/`           | Swift capture (AVFoundation, `AVAssetWriter`) and native upload primitives, XCTest in `ios/Tests/`                                                    |
-| `android/`       | Kotlin capture (CameraX, MediaCodec, Media3 fragmented MP4) and native upload primitives, JUnit in `android/src/test/`                                |
-| `mock-server/`   | Node mock resumable server with fault injection, used by the Jest suites; see its README                                                              |
-| `upload-server/` | Node backend that creates Upload URLs (Mux) for the example app; see its README                                                                       |
-| `example/`       | Example app                                                                                                                                           |
+| Path           | What                                                                                                                                                  |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/`         | TypeScript: public API, shared upload engine (`src/engine/`, `src/uploads/`), recording coordination (`src/recording/`), codegen specs (`src/specs/`) |
+| `ios/`         | Swift capture (AVFoundation, `AVAssetWriter`) and native upload primitives, XCTest in `ios/Tests/`                                                    |
+| `android/`     | Kotlin capture (CameraX, MediaCodec, Media3 fragmented MP4) and native upload primitives, JUnit in `android/src/test/`                                |
+| `mock-server/` | Node mock resumable server with fault injection, used by the Jest suites; see its README                                                              |
+| `example/`     | Example app                                                                                                                                           |
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the example app workflow.
 

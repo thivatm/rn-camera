@@ -7,7 +7,6 @@
         "example",
         "lib",
         "mock-server",
-        "upload-server",
         "**/__tests__",
         "**/__fixtures__",
         "**/__mocks__"

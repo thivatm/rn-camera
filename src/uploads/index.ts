@@ -27,8 +27,8 @@ export function getNativePlatform(): Platform {
 }
 
 /**
- * The single registry, created on first use. Capture code (tickets 13/14)
- * calls its `registerLiveRecording` / `reportFileGrowth` /
+ * The single registry, created on first use. Capture code
+ * (`src/recording/`) calls its `registerLiveRecording` / `reportFileGrowth` /
  * `reportRecordingStopped`.
  */
 export function getRecordingUploadsManager(): RecordingUploadsManager {

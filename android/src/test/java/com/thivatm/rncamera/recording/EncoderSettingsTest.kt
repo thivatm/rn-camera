@@ -15,7 +15,7 @@ class EncoderSettingsTest {
   }
 
   @Test
-  // Same defaults as iOS (ticket 13).
+  // Same defaults as iOS.
   fun defaultsAre30FpsAnd6MbpsAt1080pOr3MbpsAt720p() {
     assertEquals(EncoderSettings("video/avc", 30, 6_000_000), EncoderSettings.of(VideoSettings()))
     assertEquals(3_000_000, EncoderSettings.of(VideoSettings(resolution = VideoResolution.HD_720P)).bitrate)

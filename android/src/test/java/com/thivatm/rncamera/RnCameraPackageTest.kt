@@ -5,7 +5,7 @@ import org.junit.Test
 
 /**
  * Harness check: JVM unit tests for the library run under Gradle.
- * Feature tickets add their own test files next to this one.
+ * Each feature's tests live in their own files next to this one.
  */
 class RnCameraPackageTest {
   private val infos = RnCameraPackage().getReactModuleInfoProvider().getReactModuleInfos()

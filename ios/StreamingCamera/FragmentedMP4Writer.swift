@@ -102,7 +102,7 @@ public final class RecordingFile {
   }
 }
 
-/// Encodes camera samples into a fragmented MP4 (spec §4): `AVAssetWriter`
+/// Encodes camera samples into a fragmented MP4: `AVAssetWriter`
 /// with the `mpeg4AppleHLS` profile hands over an initialization segment and
 /// then one Fragment about every 2 s (keyframe interval 2 s), each appended to
 /// the `RecordingFile`. The writer is created on the first video sample, so
